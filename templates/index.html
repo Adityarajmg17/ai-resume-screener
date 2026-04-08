@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeRank AI — Smart Resume Screening</title>
+    <meta name="description" content="Upload resumes, rank candidates, and identify skill gaps with AI-powered screening.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --bg-glass: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.15);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-pink: #ec4899;
+            --gradient-primary: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            --gradient-card: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08));
+            --shadow-glow: 0 0 40px rgba(59,130,246,0.15);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(59,130,246,0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(139,92,246,0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(236,72,153,0.04) 0%, transparent 50%);
+            animation: bgShift 20s ease-in-out infinite alternate;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes bgShift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-5%, 3%) rotate(3deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* ─── HEADER ─── */
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        .header .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .header .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 20px rgba(59,130,246,0.3);
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* ─── CARDS ─── */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            backdrop-filter: blur(12px);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .card:hover { border-color: var(--border-hover); }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-title .step {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--gradient-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .card-subtitle {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 20px;
+        }
+
+        /* ─── FORM LAYOUT ─── */
+        .form-grid {
+            display: grid;
+            gap: 24px;
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        /* ─── DROP ZONE ─── */
+        .drop-zone {
+            border: 2px dashed rgba(59,130,246,0.3);
+            border-radius: var(--radius-sm);
+            padding: 48px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--bg-glass);
+            position: relative;
+        }
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: var(--accent-blue);
+            background: rgba(59,130,246,0.06);
+            box-shadow: var(--shadow-glow);
+        }
+        .drop-zone .icon { font-size: 2.5rem; margin-bottom: 12px; }
+        .drop-zone .label { font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+        .drop-zone .hint { color: var(--text-muted); font-size: 0.85rem; }
+        .drop-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .file-list {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .file-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(59,130,246,0.12);
+            border: 1px solid rgba(59,130,246,0.25);
+            color: var(--accent-blue);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            animation: popIn 0.3s ease-out;
+        }
+        .file-chip .remove {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+            font-size: 1rem;
+            line-height: 1;
+        }
+        .file-chip .remove:hover { opacity: 1; }
+
+        /* ─── TEXTAREA ─── */
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.92rem;
+            resize: vertical;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            line-height: 1.7;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+        }
+        textarea::placeholder { color: var(--text-muted); }
+
+        /* ─── INPUTS ─── */
+        .inline-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .field label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+        .field input[type="number"] {
+            width: 100%;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xs);
+            padding: 10px 14px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+        .field input[type="number"]:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        /* ─── BUTTON ─── */
+        .btn-analyze {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-primary);
+            color: #fff;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+            box-shadow: 0 4px 24px rgba(59,130,246,0.3);
+            letter-spacing: 0.3px;
+        }
+        .btn-analyze:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(59,130,246,0.4);
+        }
+        .btn-analyze:active:not(:disabled) { transform: translateY(0); }
+        .btn-analyze:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn-analyze .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+        .btn-analyze.loading .spinner { display: block; }
+        .btn-analyze.loading .btn-text { display: none; }
+
+        /* ─── ERROR ─── */
+        .error-banner {
+            background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.3);
+            color: var(--accent-red);
+            padding: 14px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            display: none;
+            animation: fadeInUp 0.3s;
+        }
+        .error-banner.show { display: block; }
+
+        /* ─── RESULTS SECTION ─── */
+        #results-section {
+            display: none;
+            margin-top: 40px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        #results-section.show { display: block; }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .results-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+        .results-header p { color: var(--text-secondary); font-size: 0.95rem; }
+
+        .job-skills-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+        .job-skill-tag {
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+        .job-skill-tag.required {
+            background: rgba(59,130,246,0.12);
+            border: 1px solid rgba(59,130,246,0.3);
+            color: var(--accent-blue);
+        }
+        .job-skill-tag.preferred {
+            background: rgba(139,92,246,0.12);
+            border: 1px solid rgba(139,92,246,0.3);
+            color: var(--accent-purple);
+        }
+
+        /* ─── CANDIDATE CARD ─── */
+        .candidate-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: border-color 0.3s, box-shadow 0.4s;
+            backdrop-filter: blur(12px);
+            animation: fadeInUp 0.5s ease-out backwards;
+        }
+        .candidate-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-glow);
+        }
+        .candidate-card:nth-child(1) { animation-delay: 0s; }
+        .candidate-card:nth-child(2) { animation-delay: 0.08s; }
+        .candidate-card:nth-child(3) { animation-delay: 0.16s; }
+        .candidate-card:nth-child(4) { animation-delay: 0.24s; }
+        .candidate-card:nth-child(5) { animation-delay: 0.32s; }
+        .candidate-card:nth-child(6) { animation-delay: 0.40s; }
+
+        /* Card Header */
+        .candidate-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .candidate-header:hover { background: var(--bg-glass); }
+
+        .rank-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+        .rank-badge.gold { background: linear-gradient(135deg, #f59e0b, #f97316); color: #fff; box-shadow: 0 4px 16px rgba(245,158,11,0.3); }
+        .rank-badge.silver { background: linear-gradient(135deg, #94a3b8, #cbd5e1); color: #1e293b; }
+        .rank-badge.bronze { background: linear-gradient(135deg, #d97706, #b45309); color: #fff; }
+        .rank-badge.default { background: rgba(100,116,139,0.2); color: var(--text-secondary); }
+
+        .candidate-info { flex: 1; min-width: 0; }
+        .candidate-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .candidate-meta {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 2px;
+        }
+
+        .score-section {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+        .score-ring {
+            position: relative;
+            width: 56px;
+            height: 56px;
+        }
+        .score-ring svg {
+            transform: rotate(-90deg);
+            width: 56px;
+            height: 56px;
+        }
+        .score-ring .bg { stroke: rgba(255,255,255,0.06); }
+        .score-ring .fill { transition: stroke-dashoffset 1s ease-out; stroke-linecap: round; }
+        .score-ring .value {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .severity-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .severity-NONE { background: rgba(16,185,129,0.15); color: var(--accent-green); }
+        .severity-LOW { background: rgba(6,182,212,0.15); color: var(--accent-cyan); }
+        .severity-MODERATE { background: rgba(245,158,11,0.15); color: var(--accent-amber); }
+        .severity-HIGH { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+        .severity-CRITICAL { background: rgba(239,68,68,0.25); color: var(--accent-red); }
+
+        .expand-icon {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+        .candidate-card.open .expand-icon { transform: rotate(180deg); }
+
+        /* Expanded Details */
+        .candidate-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        .candidate-card.open .candidate-details { max-height: 2000px; }
+
+        .details-inner {
+            padding: 0 24px 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .score-bars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .score-bar-item label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+        .score-bar-track {
+            height: 8px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .score-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease-out;
+            width: 0;
+        }
+        .score-bar-fill.blue { background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan)); }
+        .score-bar-fill.purple { background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink)); }
+        .score-bar-fill.green { background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan)); }
+        .score-bar-value {
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 4px;
+            color: var(--text-secondary);
+        }
+
+        .skills-section { margin-top: 20px; }
+        .skills-section h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .skill-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.1px;
+            animation: popIn 0.3s ease-out backwards;
+        }
+        .skill-badge.green {
+            background: rgba(16,185,129,0.12);
+            border: 1px solid rgba(16,185,129,0.3);
+            color: var(--accent-green);
+        }
+        .skill-badge.blue {
+            background: rgba(59,130,246,0.12);
+            border: 1px solid rgba(59,130,246,0.3);
+            color: var(--accent-blue);
+        }
+        .skill-badge.red {
+            background: rgba(239,68,68,0.12);
+            border: 1px solid rgba(239,68,68,0.3);
+            color: var(--accent-red);
+        }
+        .skill-badge.amber {
+            background: rgba(245,158,11,0.12);
+            border: 1px solid rgba(245,158,11,0.3);
+            color: var(--accent-amber);
+        }
+        .skill-badge.gray {
+            background: rgba(100,116,139,0.12);
+            border: 1px solid rgba(100,116,139,0.3);
+            color: var(--text-secondary);
+        }
+        .no-items { color: var(--text-muted); font-size: 0.85rem; font-style: italic; }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 640px) {
+            .container { padding: 24px 16px 60px; }
+            .card { padding: 20px; }
+            .header h1 { font-size: 1.6rem; }
+            .score-bars { grid-template-columns: 1fr; }
+            .inline-fields { grid-template-columns: 1fr; }
+            .candidate-header { flex-wrap: wrap; gap: 12px; }
+            .score-section { width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🎯</div>
+                <h1>ResumeRank AI</h1>
+            </div>
+            <p>Upload resumes, rank candidates, and uncover skill gaps — instantly.</p>
+        </header>
+
+        <!-- Input Form -->
+        <form id="analyze-form" class="form-grid" enctype="multipart/form-data">
+            <!-- Step 1: Upload -->
+            <div class="card">
+                <div class="card-title"><span class="step">1</span> Upload Resumes</div>
+                <div class="card-subtitle">Drag & drop or click to upload PDF, DOCX, or TXT files</div>
+                <div class="drop-zone" id="drop-zone">
+                    <input type="file" id="file-input" name="files" multiple accept=".pdf,.docx,.txt">
+                    <div class="icon">📄</div>
+                    <div class="label">Drop resume files here</div>
+                    <div class="hint">PDF, DOCX, TXT — up to 50 MB total</div>
+                </div>
+                <div class="file-list" id="file-list"></div>
+            </div>
+
+            <!-- Step 2: Job Description -->
+            <div class="card">
+                <div class="card-title"><span class="step">2</span> Job Description</div>
+                <div class="card-subtitle">Paste the job requirements — include required and preferred skills for best results</div>
+                <textarea id="job-description" name="job_description" placeholder="Example:&#10;&#10;We are looking for a Python Backend Developer...&#10;&#10;Required Skills:&#10;- Python (3+ years)&#10;- Django or Flask&#10;- PostgreSQL&#10;- REST API design&#10;- Docker&#10;&#10;Preferred Skills:&#10;- AWS or GCP&#10;- CI/CD pipelines&#10;- Kubernetes"></textarea>
+                <div class="inline-fields">
+                    <div class="field">
+                        <label>Min. Experience (years)</label>
+                        <input type="number" id="min-experience" name="min_experience" value="0" min="0" max="30" step="0.5">
+                    </div>
+                    <div class="field">
+                        <label>Ideal Experience (years)</label>
+                        <input type="number" id="ideal-experience" name="ideal_experience" value="5" min="0" max="30" step="0.5">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Banner -->
+            <div class="error-banner" id="error-banner"></div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-analyze" id="btn-analyze">
+                <div class="spinner"></div>
+                <span class="btn-text">🚀 Analyze & Rank Candidates</span>
+            </button>
+        </form>
+
+        <!-- Results -->
+        <section id="results-section">
+            <div class="results-header">
+                <h2>🏆 Candidate Rankings</h2>
+                <p id="results-subtitle"></p>
+            </div>
+            <div class="job-skills-bar" id="job-skills-bar"></div>
+            <div id="candidates-list"></div>
+        </section>
+    </div>
+
+    <script>
+    (() => {
+        const form = document.getElementById('analyze-form');
+        const fileInput = document.getElementById('file-input');
+        const dropZone = document.getElementById('drop-zone');
+        const fileList = document.getElementById('file-list');
+        const btn = document.getElementById('btn-analyze');
+        const errorBanner = document.getElementById('error-banner');
+        const resultsSection = document.getElementById('results-section');
+
+        let selectedFiles = [];
+
+        // ─── FILE HANDLING ───
+        function updateFileList() {
+            fileList.innerHTML = '';
+            selectedFiles.forEach((file, idx) => {
+                const chip = document.createElement('div');
+                chip.className = 'file-chip';
+                chip.innerHTML = `📎 ${file.name} <span class="remove" data-idx="${idx}">&times;</span>`;
+                fileList.appendChild(chip);
+            });
+        }
+
+        function addFiles(files) {
+            for (const f of files) {
+                const ext = f.name.toLowerCase().split('.').pop();
+                if (['pdf', 'docx', 'txt'].includes(ext)) {
+                    if (!selectedFiles.find(s => s.name === f.name && s.size === f.size)) {
+                        selectedFiles.push(f);
+                    }
+                }
+            }
+            updateFileList();
+        }
+
+        fileInput.addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; });
+        fileList.addEventListener('click', (e) => {
+            if (e.target.classList.contains('remove')) {
+                selectedFiles.splice(+e.target.dataset.idx, 1);
+                updateFileList();
+            }
+        });
+
+        // Drag & drop
+        ['dragenter', 'dragover'].forEach(evt =>
+            dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.add('dragover'); })
+        );
+        ['dragleave', 'drop'].forEach(evt =>
+            dropZone.addEventListener(evt, (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); })
+        );
+        dropZone.addEventListener('drop', (e) => { addFiles(e.dataTransfer.files); });
+
+        // ─── FORM SUBMIT ───
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorBanner.classList.remove('show');
+            resultsSection.classList.remove('show');
+
+            if (selectedFiles.length === 0) { showError('Please upload at least one resume file.'); return; }
+            const jd = document.getElementById('job-description').value.trim();
+            if (!jd) { showError('Please enter a job description.'); return; }
+
+            btn.classList.add('loading');
+            btn.disabled = true;
+
+            const fd = new FormData();
+            selectedFiles.forEach(f => fd.append('files', f));
+            fd.append('job_description', jd);
+            fd.append('min_experience', document.getElementById('min-experience').value);
+            fd.append('ideal_experience', document.getElementById('ideal-experience').value);
+
+            try {
+                const res = await fetch('/api/analyze', { method: 'POST', body: fd });
+                const data = await res.json();
+                if (!res.ok || data.error) { showError(data.error || 'Something went wrong.'); return; }
+                renderResults(data);
+            } catch (err) {
+                showError('Network error — is the server running?');
+            } finally {
+                btn.classList.remove('loading');
+                btn.disabled = false;
+            }
+        });
+
+        function showError(msg) {
+            errorBanner.textContent = '⚠ ' + msg;
+            errorBanner.classList.add('show');
+        }
+
+        // ─── RENDER RESULTS ───
+        function renderResults(data) {
+            const { job_requirements, candidates } = data;
+
+            // Subtitle
+            document.getElementById('results-subtitle').textContent =
+                `${candidates.length} candidate${candidates.length !== 1 ? 's' : ''} analyzed and ranked`;
+
+            // Job skill tags
+            const bar = document.getElementById('job-skills-bar');
+            bar.innerHTML = '';
+            (job_requirements.required || []).forEach(s => {
+                bar.innerHTML += `<span class="job-skill-tag required">${s}</span>`;
+            });
+            (job_requirements.preferred || []).forEach(s => {
+                bar.innerHTML += `<span class="job-skill-tag preferred">${s}</span>`;
+            });
+
+            // Candidates
+            const list = document.getElementById('candidates-list');
+            list.innerHTML = '';
+            candidates.forEach(c => list.appendChild(createCandidateCard(c)));
+
+            resultsSection.classList.add('show');
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // Animate score bars after paint
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    document.querySelectorAll('.score-bar-fill[data-width]').forEach(el => {
+                        el.style.width = el.dataset.width + '%';
+                    });
+                    document.querySelectorAll('.score-ring .fill').forEach(el => {
+                        el.style.strokeDashoffset = el.dataset.target;
+                    });
+                }, 100);
+            });
+        }
+
+        function createCandidateCard(c) {
+            const card = document.createElement('div');
+            card.className = 'candidate-card';
+
+            const rankClass = c.rank === 1 ? 'gold' : c.rank === 2 ? 'silver' : c.rank === 3 ? 'bronze' : 'default';
+            const circumference = 2 * Math.PI * 22;
+            const offset = circumference - (c.composite_score / 100) * circumference;
+            const strokeColor = c.composite_score >= 70 ? 'var(--accent-green)' :
+                                c.composite_score >= 40 ? 'var(--accent-amber)' : 'var(--accent-red)';
+
+            card.innerHTML = `
+                <div class="candidate-header" onclick="this.parentElement.classList.toggle('open')">
+                    <div class="rank-badge ${rankClass}">#${c.rank}</div>
+                    <div class="candidate-info">
+                        <div class="candidate-name">${esc(c.name)}</div>
+                        <div class="candidate-meta">
+                            ${c.email ? `<span>📧 ${esc(c.email)}</span>` : ''}
+                            ${c.phone ? `<span>📱 ${esc(c.phone)}</span>` : ''}
+                            <span>💼 ${c.years_of_experience} yrs exp</span>
+                            <span>📁 ${esc(c.filename)}</span>
+                        </div>
+                    </div>
+                    <div class="score-section">
+                        <div class="score-ring">
+                            <svg viewBox="0 0 48 48">
+                                <circle class="bg" cx="24" cy="24" r="22" fill="none" stroke-width="4"/>
+                                <circle class="fill" cx="24" cy="24" r="22" fill="none" stroke="${strokeColor}"
+                                    stroke-width="4" stroke-dasharray="${circumference}"
+                                    stroke-dashoffset="${circumference}" data-target="${offset}"/>
+                            </svg>
+                            <div class="value">${c.composite_score}%</div>
+                        </div>
+                        <span class="severity-badge severity-${c.gap_severity}">${c.gap_severity === 'NONE' ? '✓ Great Fit' : c.gap_severity + ' Gap'}</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="candidate-details">
+                    <div class="details-inner">
+                        <div class="score-bars">
+                            <div class="score-bar-item">
+                                <label>Text Match</label>
+                                <div class="score-bar-track"><div class="score-bar-fill blue" data-width="${c.tfidf_score}"></div></div>
+                                <div class="score-bar-value">${c.tfidf_score}%</div>
+                            </div>
+                            <div class="score-bar-item">
+                                <label>Skill Match</label>
+                                <div class="score-bar-track"><div class="score-bar-fill purple" data-width="${c.skill_score}"></div></div>
+                                <div class="score-bar-value">${c.skill_score}%</div>
+                            </div>
+                            <div class="score-bar-item">
+                                <label>Experience</label>
+                                <div class="score-bar-track"><div class="score-bar-fill green" data-width="${c.experience_score}"></div></div>
+                                <div class="score-bar-value">${c.experience_score}%</div>
+                            </div>
+                        </div>
+                        <div class="skills-section">
+                            <h4>✅ Matched Required Skills</h4>
+                            <div class="skill-badges">${c.matched_required.length ? c.matched_required.map(s => `<span class="skill-badge green">${esc(s)}</span>`).join('') : '<span class="no-items">None</span>'}</div>
+
+                            <h4>💎 Matched Preferred Skills</h4>
+                            <div class="skill-badges">${c.matched_preferred.length ? c.matched_preferred.map(s => `<span class="skill-badge blue">${esc(s)}</span>`).join('') : '<span class="no-items">None</span>'}</div>
+
+                            <h4>❌ Missing Required Skills</h4>
+                            <div class="skill-badges">${c.missing_required.length ? c.missing_required.map(s => `<span class="skill-badge red">${esc(s)}</span>`).join('') : '<span class="no-items">All required skills matched!</span>'}</div>
+
+                            <h4>⚡ Missing Preferred Skills</h4>
+                            <div class="skill-badges">${c.missing_preferred.length ? c.missing_preferred.map(s => `<span class="skill-badge amber">${esc(s)}</span>`).join('') : '<span class="no-items">All preferred skills matched!</span>'}</div>
+
+                            <h4>🔹 Additional Skills</h4>
+                            <div class="skill-badges">${c.extra_skills.length ? c.extra_skills.map(s => `<span class="skill-badge gray">${esc(s)}</span>`).join('') : '<span class="no-items">None</span>'}</div>
+                        </div>
+                    </div>
+                </div>`;
+            return card;
+        }
+
+        function esc(str) {
+            const d = document.createElement('div');
+            d.textContent = str || '';
+            return d.innerHTML;
+        }
+    })();
+    </script>
+</body>
+</html>

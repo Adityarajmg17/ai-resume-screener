@@ -1,0 +1,26 @@
+Amit Patel
+amit.patel@email.com
++91-9456789012
+
+Summary:
+Full-stack developer with 4 years of experience. Strong in Python and JavaScript with cloud deployment skills.
+
+Skills:
+Python, Flask, JavaScript, React, Node.js, MongoDB, PostgreSQL, AWS, Docker, Git, Terraform, CI/CD, REST API, agile, scrum, Redis, microservices
+
+Experience:
+Full Stack Developer | CloudNine Systems | 2021 - Present
+- Building microservices using Python Flask and Node.js
+- Deploying applications on AWS using EC2, S3, and RDS
+- Implementing CI/CD with GitHub Actions and Terraform
+- Managing both PostgreSQL and MongoDB databases
+- Using Redis for session management and caching
+
+Software Developer | TechMinds | 2020 - 2021
+- Developed REST APIs with Flask
+- Built frontend interfaces with React
+- Implemented Docker-based development environments
+- Used Git for version control
+
+Education:
+B.E. in Computer Engineering | Pune University | 2016 - 2020

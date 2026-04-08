@@ -1,0 +1,29 @@
+Rajesh Kumar
+rajesh.kumar@email.com
++91-9876543210
+
+Summary:
+Experienced Python developer with 6 years of experience building scalable web applications and RESTful APIs.
+
+Skills:
+Python, Django, Flask, PostgreSQL, MySQL, Redis, Docker, Kubernetes, AWS, Git, CI/CD, Jenkins, REST API design, microservices, pytest, agile, scrum, Linux
+
+Experience:
+Senior Backend Developer | DataTech Solutions | 2020 - Present
+- Designed and implemented microservices architecture serving 1M+ requests/day
+- Built RESTful APIs using Django REST Framework
+- Managed PostgreSQL databases with complex queries and optimizations
+- Implemented Docker containerization and Kubernetes orchestration
+- Set up CI/CD pipelines using Jenkins and GitHub Actions
+
+Backend Developer | WebCorp India | 2018 - 2020
+- Developed web applications using Python and Flask
+- Worked with MySQL and Redis for data storage and caching
+- Implemented unit tests with pytest achieving 90% coverage
+- Participated in agile/scrum ceremonies
+
+Education:
+B.Tech in Computer Science | IIT Delhi | 2014 - 2018
+
+Certifications:
+AWS Certified Developer Associate

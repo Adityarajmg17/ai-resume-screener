@@ -1,0 +1,25 @@
+Vikram Singh
+vikram.singh@email.com
++91-9345678901
+
+Summary:
+Java developer with 5 years of experience looking to transition to Python development. Strong in backend systems and microservices.
+
+Skills:
+Java, Spring Boot, Python, MySQL, MongoDB, Docker, Kubernetes, AWS, Git, Jenkins, CI/CD, microservices, REST API, agile, scrum, RabbitMQ, Kafka
+
+Experience:
+Senior Java Developer | Enterprise Solutions Ltd | 2021 - Present
+- Designing microservices architecture using Spring Boot
+- Managing MySQL and MongoDB databases
+- Deploying services on AWS with Docker and Kubernetes
+- Setting up CI/CD pipelines with Jenkins
+
+Java Developer | CodeFactory | 2019 - 2021
+- Built REST APIs using Spring Boot
+- Worked with MySQL databases
+- Used Git for version control
+- Participated in agile/scrum processes
+
+Education:
+B.Tech in Computer Science | VIT University | 2015 - 2019

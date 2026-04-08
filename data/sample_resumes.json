@@ -1,0 +1,35 @@
+{
+  "job_description": {
+    "title": "Python Backend Developer",
+    "company": "TechVision Inc.",
+    "description": "We are looking for an experienced Python Backend Developer to join our team. You will be responsible for building and maintaining scalable web services, designing RESTful APIs, and working with databases.\n\nRequired Skills:\n- Python (3+ years)\n- Django or Flask\n- PostgreSQL or MySQL\n- REST API design\n- Git version control\n- Docker\n- Unit testing (pytest)\n\nPreferred Skills:\n- Redis caching\n- AWS or GCP cloud services\n- CI/CD pipelines\n- Kubernetes\n- Microservices architecture\n- Agile/Scrum methodology\n\nMinimum Experience: 2 years\nIdeal Experience: 5 years",
+    "min_experience": 2,
+    "ideal_experience": 5
+  },
+  "resumes": [
+    {
+      "id": 1,
+      "text": "Rajesh Kumar\nrajesh.kumar@email.com\n+91-9876543210\n\nSummary:\nExperienced Python developer with 6 years of experience building scalable web applications and RESTful APIs.\n\nSkills:\nPython, Django, Flask, PostgreSQL, MySQL, Redis, Docker, Kubernetes, AWS, Git, CI/CD, Jenkins, REST API design, microservices, pytest, agile, scrum, Linux\n\nExperience:\nSenior Backend Developer | DataTech Solutions | 2020 - Present\n- Designed and implemented microservices architecture serving 1M+ requests/day\n- Built RESTful APIs using Django REST Framework\n- Managed PostgreSQL databases with complex queries and optimizations\n- Implemented Docker containerization and Kubernetes orchestration\n- Set up CI/CD pipelines using Jenkins and GitHub Actions\n\nBackend Developer | WebCorp India | 2018 - 2020\n- Developed web applications using Python and Flask\n- Worked with MySQL and Redis for data storage and caching\n- Implemented unit tests with pytest achieving 90% coverage\n- Participated in agile/scrum ceremonies\n\nEducation:\nB.Tech in Computer Science | IIT Delhi | 2014 - 2018\n\nCertifications:\nAWS Certified Developer Associate"
+    },
+    {
+      "id": 2,
+      "text": "Priya Sharma\npriya.sharma@email.com\n+91-9123456789\n\nSummary:\nPython developer with 3 years of experience specializing in Django web development and database management.\n\nSkills:\nPython, Django, PostgreSQL, Git, HTML, CSS, JavaScript, REST API, Docker, pytest, Linux, agile\n\nExperience:\nBackend Developer | InfoSys Technologies | 2022 - Present\n- Building REST APIs using Django and Django REST Framework\n- Managing PostgreSQL databases and writing complex SQL queries\n- Writing unit tests using pytest\n- Working in agile teams with 2-week sprints\n\nJunior Developer | StartupHub | 2021 - 2022\n- Developed full-stack web applications using Python Django\n- Used Git for version control and collaborated via GitHub\n- Containerized applications using Docker\n\nEducation:\nM.Tech in Software Engineering | NIT Warangal | 2019 - 2021\nB.Tech in Information Technology | JNTU | 2015 - 2019\n\nProjects:\nE-commerce Platform - Built a complete e-commerce backend with Django, PostgreSQL, and Stripe integration"
+    },
+    {
+      "id": 3,
+      "text": "Amit Patel\namit.patel@email.com\n+91-9456789012\n\nSummary:\nFull-stack developer with 4 years of experience. Strong in Python and JavaScript with cloud deployment skills.\n\nSkills:\nPython, Flask, JavaScript, React, Node.js, MongoDB, PostgreSQL, AWS, Docker, Git, Terraform, CI/CD, REST API, agile, scrum, Redis, microservices\n\nExperience:\nFull Stack Developer | CloudNine Systems | 2021 - Present\n- Building microservices using Python Flask and Node.js\n- Deploying applications on AWS using EC2, S3, and RDS\n- Implementing CI/CD with GitHub Actions and Terraform\n- Managing both PostgreSQL and MongoDB databases\n- Using Redis for session management and caching\n\nSoftware Developer | TechMinds | 2020 - 2021\n- Developed REST APIs with Flask\n- Built frontend interfaces with React\n- Implemented Docker-based development environments\n- Used Git for version control\n\nEducation:\nB.E. in Computer Engineering | Pune University | 2016 - 2020"
+    },
+    {
+      "id": 4,
+      "text": "Sneha Reddy\nsneha.reddy@email.com\n+91-9234567890\n\nSummary:\nFreshly graduated data science enthusiast transitioning to backend development. 1 year of internship experience.\n\nSkills:\nPython, Pandas, NumPy, Scikit-learn, Machine Learning, TensorFlow, SQL, Git, Jupyter, Matplotlib, Flask, HTML, CSS\n\nExperience:\nData Science Intern | Analytics Corp | 2024 - 2025\n- Built machine learning models for customer churn prediction\n- Analyzed datasets using Pandas and NumPy\n- Created data visualizations using Matplotlib and Seaborn\n- Developed a simple Flask API for model serving\n\nEducation:\nM.Sc. in Data Science | IIIT Hyderabad | 2023 - 2025\nB.Sc. in Mathematics | Osmania University | 2020 - 2023\n\nProjects:\nSentiment Analysis Tool - NLP project using Python, NLTK, and Flask\nStock Price Predictor - ML model using Scikit-learn and Pandas"
+    },
+    {
+      "id": 5,
+      "text": "Vikram Singh\nvikram.singh@email.com\n+91-9345678901\n\nSummary:\nJava developer with 5 years of experience looking to transition to Python development. Strong in backend systems and microservices.\n\nSkills:\nJava, Spring Boot, Python, MySQL, MongoDB, Docker, Kubernetes, AWS, Git, Jenkins, CI/CD, microservices, REST API, agile, scrum, RabbitMQ, Kafka\n\nExperience:\nSenior Java Developer | Enterprise Solutions Ltd | 2021 - Present\n- Designing microservices architecture using Spring Boot\n- Managing MySQL and MongoDB databases\n- Deploying services on AWS with Docker and Kubernetes\n- Setting up CI/CD pipelines with Jenkins\n\nJava Developer | CodeFactory | 2019 - 2021\n- Built REST APIs using Spring Boot\n- Worked with MySQL databases\n- Used Git for version control\n- Participated in agile/scrum processes\n\nEducation:\nB.Tech in Computer Science | VIT University | 2015 - 2019"
+    },
+    {
+      "id": 6,
+      "text": "Neha Gupta\nneha.gupta@email.com\n+91-9567890123\n\nSummary:\nPython backend developer with 2 years of experience in building web applications. Quick learner with passion for clean code.\n\nSkills:\nPython, Django, Flask, SQLite, Git, REST API, HTML, CSS, Bootstrap, pytest, Linux, Docker\n\nExperience:\nBackend Developer | WebStudio | 2023 - Present\n- Developing REST APIs using Django and Flask\n- Writing unit tests with pytest\n- Using Git for version control and code reviews\n- Containerizing applications with Docker\n\nJunior Developer (Intern to Full-time) | AppWorks | 2022 - 2023\n- Built web applications using Python and Django\n- Managed SQLite and basic PostgreSQL databases\n- Learned agile development practices\n\nEducation:\nBCA | Delhi University | 2019 - 2022\n\nProjects:\nBlog Platform - Django-based blog with user authentication and REST API\nTask Manager - Flask app with SQLite backend and Bootstrap UI"
+    }
+  ]
+}

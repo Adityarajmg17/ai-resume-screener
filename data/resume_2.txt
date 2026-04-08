@@ -1,0 +1,28 @@
+Priya Sharma
+priya.sharma@email.com
++91-9123456789
+
+Summary:
+Python developer with 3 years of experience specializing in Django web development and database management.
+
+Skills:
+Python, Django, PostgreSQL, Git, HTML, CSS, JavaScript, REST API, Docker, pytest, Linux, agile
+
+Experience:
+Backend Developer | InfoSys Technologies | 2022 - Present
+- Building REST APIs using Django and Django REST Framework
+- Managing PostgreSQL databases and writing complex SQL queries
+- Writing unit tests using pytest
+- Working in agile teams with 2-week sprints
+
+Junior Developer | StartupHub | 2021 - 2022
+- Developed full-stack web applications using Python Django
+- Used Git for version control and collaborated via GitHub
+- Containerized applications using Docker
+
+Education:
+M.Tech in Software Engineering | NIT Warangal | 2019 - 2021
+B.Tech in Information Technology | JNTU | 2015 - 2019
+
+Projects:
+E-commerce Platform - Built a complete e-commerce backend with Django, PostgreSQL, and Stripe integration

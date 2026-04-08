@@ -1,0 +1,28 @@
+Neha Gupta
+neha.gupta@email.com
++91-9567890123
+
+Summary:
+Python backend developer with 2 years of experience in building web applications. Quick learner with passion for clean code.
+
+Skills:
+Python, Django, Flask, SQLite, Git, REST API, HTML, CSS, Bootstrap, pytest, Linux, Docker
+
+Experience:
+Backend Developer | WebStudio | 2023 - Present
+- Developing REST APIs using Django and Flask
+- Writing unit tests with pytest
+- Using Git for version control and code reviews
+- Containerizing applications with Docker
+
+Junior Developer (Intern to Full-time) | AppWorks | 2022 - 2023
+- Built web applications using Python and Django
+- Managed SQLite and basic PostgreSQL databases
+- Learned agile development practices
+
+Education:
+BCA | Delhi University | 2019 - 2022
+
+Projects:
+Blog Platform - Django-based blog with user authentication and REST API
+Task Manager - Flask app with SQLite backend and Bootstrap UI

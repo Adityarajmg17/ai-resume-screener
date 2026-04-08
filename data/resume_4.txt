@@ -1,0 +1,24 @@
+Sneha Reddy
+sneha.reddy@email.com
++91-9234567890
+
+Summary:
+Freshly graduated data science enthusiast transitioning to backend development. 1 year of internship experience.
+
+Skills:
+Python, Pandas, NumPy, Scikit-learn, Machine Learning, TensorFlow, SQL, Git, Jupyter, Matplotlib, Flask, HTML, CSS
+
+Experience:
+Data Science Intern | Analytics Corp | 2024 - 2025
+- Built machine learning models for customer churn prediction
+- Analyzed datasets using Pandas and NumPy
+- Created data visualizations using Matplotlib and Seaborn
+- Developed a simple Flask API for model serving
+
+Education:
+M.Sc. in Data Science | IIIT Hyderabad | 2023 - 2025
+B.Sc. in Mathematics | Osmania University | 2020 - 2023
+
+Projects:
+Sentiment Analysis Tool - NLP project using Python, NLTK, and Flask
+Stock Price Predictor - ML model using Scikit-learn and Pandas
